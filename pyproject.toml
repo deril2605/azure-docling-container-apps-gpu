@@ -1,0 +1,11 @@
+[project]
+name = "docling-azure-gpu-ca"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "azure-identity>=1.25.2",
+    "azure-mgmt-appcontainers>=4.0.0",
+    "azure-mgmt-loganalytics>=13.1.1",
+    "python-dotenv>=1.2.1",
+    "requests>=2.32.5",
+]
