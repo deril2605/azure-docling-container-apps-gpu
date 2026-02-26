@@ -44,6 +44,18 @@ Run a quick auth check:
 uv run python test-azure-conn.py
 ```
 
+## Performance
+Tested on https://eqtgroup.com/news/eqt-ab-publishes-annual-and-sustainability-report-for-2024-2025-03-13 194 page document to extract MD content
+
+![alt text](images/doc-194-eqt.png)
+
+## Ran in under 4 minutes
+
+![alt text](images/gpu-log.png)
+
+GPU Usage
+![alt text](images/gpu-usage.png)
+
 ## Setup
 
 ### 1. Configure Environment Variables
@@ -114,15 +126,3 @@ Docling docs endpoint:
 
 Docling UI:
 ![UI](images/ui.png)
-
-# Performance
-Tested on https://eqtgroup.com/news/eqt-ab-publishes-annual-and-sustainability-report-for-2024-2025-03-13 194 page document to extract MD content
-
-![alt text](images/doc-194-eqt.png)
-
-## Ran in under 4 minutes
-
-![alt text](images/gpu-log.png)
-
-GPU Usage
-![alt text](images/gpu-usage.png)
