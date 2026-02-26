@@ -31,6 +31,13 @@ uv venv .venv
 uv sync
 ```
 
+Authenticate with Azure CLI (recommended for local development):
+
+```powershell
+az login
+az account set --subscription "<your-subscription-id-or-name>"
+```
+
 Run a quick auth check:
 
 ```powershell
@@ -38,6 +45,39 @@ uv run python test-azure-conn.py
 ```
 
 ## Setup
+
+### 1. Configure Environment Variables
+Create a `.env` file using this template:
+
+```env
+AZURE_SUBSCRIPTION_ID=xxx
+AZURE_RESOURCE_GROUP=xxx
+AZURE_LOCATION=eastus
+DOCLING_BASE_URL=https://<your-docling-container-app-fqdn>
+DOC_URL=https://arxiv.org/pdf/2501.17887
+LOCAL_TEST_FILE=data/sample.pdf
+```
+
+If you use Service Principal auth (CI/CD or non-interactive), also set:
+
+```env
+AZURE_CLIENT_ID=xxx
+AZURE_TENANT_ID=xxx
+AZURE_CLIENT_SECRET=xxx
+```
+
+### 2. Create Container Apps Environment and Container App
+Run:
+
+`C:\Users\deril\OneDrive\Desktop\Deril\Development\Azure\docling-azure-gpu-ca\create-docling-container-app.ipynb`
+
+Container Apps Environment created:
+![CAE](images/cae.png)
+
+Container App created:
+![CA](images/ca.png)
+
+## Optional: Service Principal Setup (CI/CD or Automation)
 
 ### 1. Create a Service Principal (App Registration)
 Start in Azure App Registrations and create a new app.
@@ -67,29 +107,6 @@ Use `Contributor` (or least-privilege role set if you already know exact needs).
 Add your service principal as the member.
 ![Service principal member](images/serv-principal-member.png)
 
-### 5. Configure Environment Variables
-Create/update `.env`:
-
-```env
-AZURE_CLIENT_ID=xxx
-AZURE_TENANT_ID=xxx
-AZURE_CLIENT_SECRET=xxx
-AZURE_SUBSCRIPTION_ID=xxx
-AZURE_RESOURCE_GROUP=xxx
-AZURE_LOCATION=eastus
-```
-
-### 6. Create Container Apps Environment and Container App
-Run:
-
-`C:\Users\deril\OneDrive\Desktop\Deril\Development\Azure\docling-azure-gpu-ca\create-docling-container-app.ipynb`
-
-Container Apps Environment created:
-![CAE](images/cae.png)
-
-Container App created:
-![CA](images/ca.png)
-
 ## Result
 
 Docling docs endpoint:
@@ -98,4 +115,14 @@ Docling docs endpoint:
 Docling UI:
 ![UI](images/ui.png)
 
+# Performance
+Tested on https://eqtgroup.com/news/eqt-ab-publishes-annual-and-sustainability-report-for-2024-2025-03-13 194 page document to extract MD content
 
+![alt text](images/doc-194-eqt.png)
+
+## Ran in under 4 minutes
+
+![alt text](images/gpu-log.png)
+
+GPU Usage
+![alt text](images/gpu-usage.png)
